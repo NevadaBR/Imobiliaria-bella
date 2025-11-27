@@ -1,0 +1,504 @@
+/* --- Reset Global --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Rolagem Suave na página inteira */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f4f4f4; /* Mudei levemente para destacar os blocos */
+    font-family: sans-serif;
+}
+
+/* --- Barra de Informações Superior --- */
+.informacoes {
+    background-color: #B88746;
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    color: #424242;
+    font-size: 14px; 
+}
+
+.info-esquerda, .info-direita {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.informacoes img {
+    height: 24px;
+    width: auto;
+}
+
+.info-direita a {
+    display: flex;
+    align-items: center;
+}
+
+/* --- Cabeçalho Principal (Logo e Menu) --- */
+.cabecalho {
+    background-color: #424242; 
+    padding: 10px 5%; 
+    display: flex;
+    align-items: center;
+    box-shadow: 0px 4px 6px rgba(0,0,0,0.4); 
+    color: #B88746;
+    
+    position: sticky; 
+    top: 0; 
+    z-index: 1000;
+    height: 100px;
+}
+
+.cabecalho img {
+    max-height: 80px; 
+    width: auto;
+}
+
+/* Menu Centralizado */
+.cabecalho ul {
+    display: flex;
+    list-style: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.cabecalho li {
+    margin: 0 20px;
+}
+
+.cabecalho li a {
+    text-decoration: none; 
+    color: #ffffff; 
+    font-weight: 400; 
+    font-size: 22px;  
+    letter-spacing: 1px; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    transition: all 0.3s ease-in-out;
+    display: inline-block; 
+}
+
+.cabecalho li a:hover {
+    color: #B88746; 
+    transform: scale(1.1); 
+    text-shadow: 0 0 10px rgba(184, 135, 70, 0.6); 
+}
+
+/* --- Seção Sobre Nós --- */
+.sobre {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 10%;
+    gap: 50px;
+    background-color: #e0e0e0;
+}
+
+.sobre img {
+    width: 45%; 
+    max-width: 600px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.conteudo-sobre {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.conteudo-sobre h2 {
+    font-size: 32px;
+    color: #B88746;
+    font-family: 'Segoe UI', serif;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid #B88746;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.conteudo-sobre p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    text-align: justify;
+    width: 100%;
+}
+
+/* --- Carrossel de Imagens --- */
+.secao-carrossel {
+    padding: 60px 10%;
+    text-align: center;
+    background-color: #f4f4f4;
+}
+
+.secao-carrossel h2 {
+    color: #424242;
+    margin-bottom: 40px;
+    font-size: 32px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.carrossel-container {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.carrossel-trilho {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.imagem-carrossel {
+    width: 100%;
+    flex-shrink: 0;
+    height: 500px; /* Aumentei um pouco a altura */
+    object-fit: cover;
+}
+
+.botao-carrossel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(66, 66, 66, 0.7);
+    color: #fff;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 24px;
+    z-index: 10;
+    transition: background 0.3s;
+}
+
+.botao-carrossel:hover {
+    background-color: #B88746;
+}
+
+.anterior { left: 0; border-radius: 0 5px 5px 0; }
+.proximo { right: 0; border-radius: 5px 0 0 5px; }
+
+
+/* --- NOVA SEÇÃO SERVIÇOS (2x2) --- */
+.secao-servicos {
+    padding: 80px 10%;
+    background-color: #ffffff; /* Fundo branco para destacar */
+    text-align: center;
+}
+
+.secao-servicos h2 {
+    font-size: 32px;
+    color: #B88746;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+    font-family: 'Segoe UI', serif;
+}
+
+/* A Grade (Grid) que faz o 2 em cima e 2 em baixo */
+.servicos-grid {
+    display: grid;
+    /* Cria 2 colunas de tamanho igual */
+    grid-template-columns: 1fr 1fr; 
+    /* Espaço entre os itens */
+    gap: 50px; 
+    /* Limita a largura para não ficar muito espalhado */
+    max-width: 700px; 
+    margin: 0 auto; /* Centraliza a grade na tela */
+}
+
+.servico-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* O Link/Botão da Imagem */
+.servico-item a {
+    display: inline-block;
+    border-radius: 50%; /* Se quiser redondo. Se quiser quadrado com ponta redonda, use 15px */
+    padding: 10px; /* Um pequeno espaço entre a imagem e a borda invisível */
+    transition: all 0.3s ease;
+}
+
+/* Estilo da Imagem dos Ícones */
+.servico-item img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain; /* Garante que o ícone apareça inteiro */
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    
+    /* Prepara a transição para quando passar o mouse */
+    transition: transform 0.3s, filter 0.3s;
+}
+
+/* Estilo do Texto em baixo da imagem */
+.servico-item p {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #424242;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+/* --- EFEITOS HOVER (O PULO DO GATO) --- */
+/* Quando passar o mouse no Link (a), a imagem dentro dele reage */
+.servico-item a:hover img {
+    /* Cresce 15% */
+    transform: scale(1.15); 
+    
+    /* Sombra Dourada Brilhante (Drop Shadow funciona melhor p/ png transparente) */
+    filter: drop-shadow(0 0 10px #B88746);
+}
+
+
+/* --- Responsividade Geral --- */
+@media (max-width: 768px) {
+    /* Cabeçalho Mobile */
+    .cabecalho {
+        height: auto;
+        flex-direction: column;
+        padding: 20px;
+    }
+    .cabecalho ul {
+        position: static;
+        transform: none;
+        flex-direction: column;
+        margin-top: 20px;
+        text-align: center;
+    }
+    .cabecalho li { margin: 10px 0; }
+
+    /* Sobre Nós Mobile */
+    .sobre { flex-direction: column; padding: 40px 5%; }
+    .sobre img, .conteudo-sobre { width: 100%; }
+    .sobre img { margin-bottom: 30px; }
+
+    /* Serviços Mobile (vira 1 coluna só) */
+    .servicos-grid {
+        grid-template-columns: 1fr; /* 1 coluna */
+        gap: 30px;
+    }
+}
+
+/* --- SEÇÃO CORRETORES --- */
+.secao-corretores {
+    padding: 80px 10%;
+    background-color: #f9f9f9; /* Fundo bem clarinho para diferenciar */
+    text-align: center;
+}
+
+.secao-corretores h2 {
+    font-size: 32px;
+    color: #B88746; /* Dourado */
+    text-transform: uppercase;
+    margin-bottom: 50px;
+    font-family: 'Segoe UI', serif;
+    letter-spacing: 1px;
+}
+
+/* O Grid que coloca os 4 lado a lado */
+.corretores-grid {
+    display: grid;
+    /* Cria 4 colunas de tamanho igual */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px; /* Espaço entre eles */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* O Cartão Individual de cada corretor */
+.card-corretor {
+    background-color: white;
+    padding-bottom: 20px;
+    border-radius: 10px; /* Bordas arredondadas */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Sombra suave */
+    transition: transform 0.3s ease; /* Efeito ao passar o mouse */
+    overflow: hidden; /* Garante que a imagem não saia da borda redonda */
+}
+
+/* Efeito ao passar o mouse no cartão */
+.card-corretor:hover {
+    transform: translateY(-10px); /* Sobe um pouquinho */
+    box-shadow: 0 10px 20px rgba(184, 135, 70, 0.3); /* Sombra dourada */
+}
+
+/* Container da Imagem (para garantir o corte certo) */
+.img-container {
+    width: 100%;
+    height: 300px; /* Altura fixa para todas as fotos ficarem iguais */
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Corta a imagem para preencher o espaço sem esticar */
+    object-position: top center; /* Foca no rosto (parte de cima da foto) */
+    transition: transform 0.5s ease;
+}
+
+/* Zoom na foto ao passar o mouse */
+.card-corretor:hover img {
+    transform: scale(1.1);
+}
+
+/* Texto do Nome */
+.card-corretor h3 {
+    color: #424242;
+    font-size: 20px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+/* Texto do Telefone */
+.telefone-corretor {
+    display: block;
+    color: #B88746; /* Dourado */
+    font-size: 16px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.telefone-corretor:hover {
+    text-decoration: underline;
+}
+
+/* --- Responsividade Corretores --- */
+@media (max-width: 1024px) {
+    /* Em tablets, mostra 2 por linha */
+    .corretores-grid {
+        grid-template-columns: 1fr 1fr; 
+    }
+}
+
+@media (max-width: 600px) {
+    /* Em celulares, mostra 1 por linha (um embaixo do outro) */
+    .corretores-grid {
+        grid-template-columns: 1fr; 
+    }
+}
+
+/* --- SEÇÃO CONTATO (RODAPÉ) --- */
+.secao-contato {
+    background-color: #333333; /* Fundo escuro para fechar o site */
+    color: white;
+    padding: 60px 5%;
+}
+
+.contato-container {
+    display: flex;
+    justify-content: space-between; /* Texto na esquerda, Mapa na direita */
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 50px;
+}
+
+/* --- Lado Esquerdo (Texto) --- */
+.contato-info {
+    width: 45%;
+}
+
+.contato-info h3 {
+    color: #B88746; /* Dourado */
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-family: 'Segoe UI', serif;
+    letter-spacing: 2px;
+}
+
+.endereco {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #cccccc;
+    line-height: 1.5;
+}
+
+.contato-detalhes p {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.contato-detalhes strong {
+    color: #B88746; /* Destaque dourado */
+}
+
+.contato-detalhes a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.contato-detalhes a:hover {
+    color: #B88746; /* Fica dourado ao passar o mouse */
+    text-decoration: underline;
+}
+
+.copyright {
+    margin-top: 40px;
+    font-size: 14px;
+    color: #777;
+}
+
+/* --- Lado Direito (Mapa) --- */
+.contato-mapa {
+    width: 50%;
+    height: 350px; /* Altura do mapa */
+    border-radius: 10px;
+    overflow: hidden; /* Garante que as pontas do mapa fiquem arredondadas */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5); /* Sombra escura */
+    border: 2px solid #B88746; /* Borda dourada fina em volta do mapa */
+}
+
+.contato-mapa iframe {
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Responsividade Contato --- */
+@media (max-width: 768px) {
+    .contato-container {
+        flex-direction: column; /* Um embaixo do outro no celular */
+        text-align: center;
+    }
+
+    .contato-info, .contato-mapa {
+        width: 100%;
+    }
+
+    .contato-mapa {
+        margin-top: 30px;
+        height: 300px;
+    }
+}

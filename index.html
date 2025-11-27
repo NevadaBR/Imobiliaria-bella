@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Bella Imóveis: A beleza de viver no seu lugar.">
+    <title>Bella Imóveis</title>
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="icon" href="img/logo2.png">
+</head>
+<body>
+
+    <div class="informacoes">
+        <div class="info-esquerda">
+            <div class="item">
+                <img src="img/localizacao.png" alt="local">
+                <p>Barão do Rio Branco nº 386 - Centro, Torres, RS</p>
+            </div>
+            <div class="item">
+                <a href="http://wa.me/+5548996239858" target="_blank" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+                    <img src="img/whats.png" alt="whatsApp">
+                    <p>(48) 99623-9858</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="info-direita">
+            <div class="item-social">
+                <a href="https://www.instagram.com/luan_euzebio/" target="_blank">
+                    <img src="img/instagram.png" alt="instagram">
+                </a>
+            </div>
+            <div class="item-social">
+                <a href="https://www.facebook.com/luan.euzebio.2025" target="_blank">
+                    <img src="img/facebook.png" alt="facebook">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="cabecalho">
+        <img src="img/logoo.png" width="200" height="200" alt="logo Bella imovéis">
+        
+        <nav>
+            <ul class="menu">
+                <li><a href="#sobremenu">Sobre nós</a></li>
+                <li><a href="#secaodestaquemenu">Destaques</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#corretoresmenu">Corretores</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <section class="secao-carrossel" id="secaodestaquemenu">
+        <h2>Imóveis em Destaque</h2>
+        
+        <div class="carrossel-container">
+            <button class="botao-carrossel anterior" onclick="mudarImagem(-1)">&#10094;</button>
+            
+            <div class="carrossel-trilho">
+                <img src="img/casaum.png" alt="Casa Linda 1" class="imagem-carrossel">
+                <img src="img/casadois.png" alt="Casa Linda 2" class="imagem-carrossel">
+                <img src="img/casatres.png" alt="Casa Linda 3" class="imagem-carrossel">
+                <img src="img/casaquatro.png" alt="Casa Linda 4" class="imagem-carrossel">
+            </div>
+            
+            <button class="botao-carrossel proximo" onclick="mudarImagem(1)">&#10095;</button>
+        </div>
+    </section>
+
+    <script>
+        let indiceAtual = 0;
+
+        function mudarImagem(direcao) {
+            const trilho = document.querySelector('.carrossel-trilho');
+            const imagens = document.querySelectorAll('.imagem-carrossel');
+            const totalImagens = imagens.length;
+
+            indiceAtual = indiceAtual + direcao;
+
+            if (indiceAtual >= totalImagens) {
+                indiceAtual = 0;
+            }
+            if (indiceAtual < 0) {
+                indiceAtual = totalImagens - 1;
+            }
+
+            trilho.style.transform = `translateX(${-indiceAtual * 100}%)`;
+        }
+    </script>
+
+    <div class="sobre" id="sobremenu">
+        <img src="img/equipe.png" alt="Equipe Bella Imóveis">
+        <div class="conteudo-sobre">
+            <h2>BELLA IMÓVEIS</h2>
+            <p>Celebrar uma década de atuação é reconhecer cada passo dado com compromisso, seriedade e profunda dedicação ao que fazemos. 
+            Ao longo desses 10 anos, a Bella Imóveis se consolidou como referência na realização de sonhos, transformando buscas em conquistas
+            e imóveis em novos capítulos de vida. Nosso crescimento acompanha a evolução da região e a confiança crescente daqueles que vestem
+            nossa história junto conosco. <br><br>
+            Existem relações que nascem naturalmente e se fortalecem com o tempo, guiadas pela sinceridade e pelo respeito mútuo. Assim como nos grandes projetos da
+            vida, a amizade verdadeira se constrói sobre bases firmes, onde cada gesto carrega cuidado, lealdade e presença constante.</p>
+        </div>
+    </div>
+
+    <section class="secao-servicos" id="servicos">
+        <h2>Nossos Serviços</h2>
+        
+        <div class="servicos-grid">
+            <div class="servico-item">
+                <a href="#">
+                    <img src="img/casaicone.png" alt="Casas">
+                </a>
+                <p>CASAS</p>
+            </div>
+            
+            <div class="servico-item">
+                <a href="#">
+                    <img src="img/predioicone.png" alt="Apartamentos">
+                </a>
+                <p>APARTAMENTOS</p>
+            </div>
+            
+            <div class="servico-item">
+                <a href="#">
+                    <img src="img/aluguelicone.png" alt="Alugueis">
+                </a>
+                <p>ALUGUEIS</p>
+            </div>
+            
+            <div class="servico-item">
+                <a href="#">
+                    <img src="img/terrenoicone.png" alt="Terrenos">
+                </a>
+                <p>TERRENOS</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="secao-corretores" id="corretores">
+        <h2>Nossa Equipe</h2>
+        
+        <div class="corretores-grid" id="corretoresmenu">
+            
+            <div class="card-corretor">
+                <div class="img-container">
+                    <img src="img/Joice.png" alt="Corretora Joice Matos">
+                </div>
+                <h3>Joice Matos</h3>
+                <a href="tel:+555199999999" class="telefone-corretor">
+                    (51) 9999-9999
+                </a>
+            </div>
+
+            <div class="card-corretor">
+                <div class="img-container">
+                    <img src="img/Isabel.png" alt="Corretora Isabel Santos">
+                </div>
+                <h3>Isabel Santos</h3>
+                <a href="tel:+5551998989898" class="telefone-corretor">
+                    (51) 99898-9898
+                </a>
+            </div>
+
+            <div class="card-corretor">
+                <div class="img-container">
+                    <img src="img/Fernando.png" alt="Corretor Fernando Kishimoto">
+                </div>
+                <h3>Fernando Kishimoto</h3>
+                <a href="tel:+5551997979797" class="telefone-corretor">
+                    (51) 99797-9797
+                </a>
+            </div>
+
+            <div class="card-corretor">
+                <div class="img-container">
+                    <img src="img/Douglas.png" alt="Corretor Douglas Oliveira">
+                </div>
+                <h3>Douglas Oliveira</h3>
+                <a href="tel:+5551995959595" class="telefone-corretor">
+                    (51) 99595-9595
+            </div>
+
+    </div>
+
+<footer class="secao-contato" id="contato">
+        <div class="contato-container">
+            
+            <div class="contato-info">
+                <h3>BELLA IMÓVEIS</h3>
+                <p class="endereco">Barão do Rio Branco nº 386 - Centro, Torres, RS</p>
+                
+                <div class="contato-detalhes">
+                    <p><strong>Email:</strong> <a href="mailto:luaneuzebioop@gmail.com">luaneuzebioop@gmail.com</a></p>
+                    <p><strong>Telefone:</strong> <a href="tel:+5548996239858">(48) 99623-9858</a></p>
+                </div>
+
+                <p class="copyright">© 2024 Bella Imóveis. Todos os direitos reservados.</p>
+            </div>
+
+            <div class="contato-mapa">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3469.605294523675!2d-49.7275!3d-29.3361!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x952269a8d0c2e367%3A0x8e8c9b9b9b9b9b9b!2sR.%20Bar%C3%A3o%20do%20Rio%20Branco%2C%20386%20-%20Centro%2C%20Torres%20-%20RS!5e0!3m2!1spt-BR!2sbr!4v1600000000000!5m2!1spt-BR!2sbr" 
+                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+        </div>
+    </footer>
+</body>
+</html>
